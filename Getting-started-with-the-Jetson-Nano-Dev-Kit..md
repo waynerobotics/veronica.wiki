@@ -1,4 +1,7 @@
 # Fresh installation.
+
+![nano_ros](https://www.pyimagesearch.com/wp-content/uploads/2019/05/jetson_nano_getting_started_board.jpg)
+
 If you're opening it right out of the box with a fresh SD card, follow this section. The setup assumes you know basic Linux operations and using the terminal. Throughout the setup, run the lines in the code blocks line-by-line in the terminal.
 Software | version
 --- | ---
@@ -11,6 +14,8 @@ Python | 3.6
 
 1. A 5V 4A power supply is recommended, it should at least be 2A. 
 2. If powering through the barrel jack, don’t forget to put a jumper on the pins labelled ”ADD JUMPER TO DISABLE USB PWR” behind the barrel jack.
+![jumpers](https://firebasestorage.googleapis.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-M6K6AifqMsztHFnLbbW%2Fsync%2F8ab52245431f061f3b56444f6e5a943c8cf8f61b.jpg?generation=1588418420371745&alt=media)
+
 3. If you don't have a barrel jack power supply, power it up from the the micro-USB slot and make sure there is no jumper on the aforementioned pins. 
 4. The build process might take about ~3 hours so it will get very hot. Place it near a fan or use a 40mm fan on the heat sink.
 5. You will need a SD card of minimum 64GB. After all necessary packages installed, the size on disk is >33 GB so a 32GB will not work.
@@ -26,6 +31,9 @@ Python | 3.6
 
 1. Download Etcher and the SD Card image [here](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit#write). (If it isn’t 18.04, download it from the archives). Flash it on your computer following the instructions in the link.
 2. Insert the SD card into the slot on the Nano, connect the display and power it up.
+
+![sdcard](https://www.pyimagesearch.com/wp-content/uploads/2019/05/jetson_nano_getting_started_sd_slot.jpg)
+
 3. Complete the first setup process like name, password, internet etc. and you should see the home screen.
 
 4. Make sure your internet is connected and run the following line by line.
@@ -118,6 +126,19 @@ if(PYTHONLIBS_VERSION_STRING VERSION_LESS "3.8")
 
   * If at any point you find errors where cv_bridge wasn't found in _/usr/include_ `sudo gedit /opt/ros/melodic/share/cv_bridge/cmake/cv_bridgeConfig.cmake` and change **/usr/include** to **/usr/local/include**
 
+___
+## Cloning and flashing.
+
+### Imaging
+1. Cloning the SD card as a backup is fairly simple. Just take the SD card out of the Nano and plug it into your computer where there is ~30GB of free space.
+2. Run `sudo parted -l` to view the name of the card. Say for example it is **/dev/sdc/**.
+3. Run `sudo umount /dev/sdc` to unmount.
+4. Then run `sudo dd if=/dev/sdc conv=sync,noerror bs=64K | gzip -c > ~/backup_image.img.gz` where **backup_image.img.gz** is the file name. This will save it in the home directory, but specify the full path if you want it in a different folder.
+
+### Restoring/Flashing from an image
+1. Again, get the name of the image using `sudo parted -l`.
+2. Run `sudo gunzip -c ~/backup_image.img.gz | dd of=/dev/sdc bs=64K`. **(substitute /dev/sdc with the actual card name)**
+3. If you need to be running above command as root, use run as root using `sudo -i` or `sudo su`.
 
 ___
 ### References
@@ -125,5 +146,6 @@ ___
 2. https://lamhung81-2.gitbook.io/github-basic-tutorial/jetson-nano-installation
 3. https://github.com/ros-perception/vision_opencv/issues/329#issuecomment-635192230
 4. https://answers.ros.org/question/288028/problem-with-catkin_make-cv_bridge/
+5. https://www.jetsonhacks.com/2020/08/08/clone-sd-card-jetson-nano-and-xavier-nx/
 
 
