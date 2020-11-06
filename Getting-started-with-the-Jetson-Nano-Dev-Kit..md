@@ -33,9 +33,11 @@ Python | 3.6
 sudo apt-get update
 sudo apt-get upgrade
 ```
+
+___
 ### OpenCV setup.
 
-5. Check the OpenCV version using `pkg-config --modversion opencv`. If its shows nothing or 3.3, remove the pre-installed OpenCV 3.3. There have been (undocumented) conflicts when initially working with OpenCV so upgrading to 3.4 was necessary. See the change log https://github.com/opencv/opencv/wiki/ChangeLog#version34. Over 200 patches and 250 issues have been closed since 3.3. 
+5. Check the OpenCV version using `pkg-config --modversion opencv`. If its shows nothing or 3.3, remove the pre-installed OpenCV 3.3. There have been issues like [this](https://github.com/ros-perception/vision_opencv/issues/329) and other undocumented conflicts when initially working with OpenCV so upgrading to 3.4 or downgrading from 4.x was necessary. See the change log https://github.com/opencv/opencv/wiki/ChangeLog#version34. Over 200 patches and 250 issues have been closed since 3.3. 
 ```
 sudo apt-get purge -y libopencv*
 ```
@@ -80,6 +82,7 @@ sudo make install
   * `pkg-config opencv --cflags` should give you `-I/usr/local/include/opencv -I/usr/local/include`
   * `pkg-config --modversion opencv` should give you `3.4.1`
 
+___
 ### ROS setup.
 
 10. Follow updated ROS Melodic instructions from the official site [here](http://wiki.ros.org/melodic/Installation/Ubuntu) all the way through 1.6.1.
@@ -94,9 +97,33 @@ sudo apt-get install libconfig++-dev
 
 12. That's it. Run `roscore` in the terminal and see if the master launches.
 
+___
+### Possible Errors
+
+1. If Matplotlib throws an error that cache is not a writable directory, run ```sudo chown $USER ~ ~/.cache/matplotlib```
+
+2. If you come across a CMake error saying _**CMake error cv_bridgeConfig.cmake**_ or _**could not find Boost libraries: boost_python37**_, do the following: 
+  * Navigate to the package cv_bridge and edit CMakeLists.txt as shown
+```
+if(PYTHONLIBS_VERSION_STRING VERSION_LESS "3.8")
+    # Debian Buster
+    #find_package(Boost REQUIRED python37)
+    #else()
+    # Ubuntu Focal
+    find_package(Boost REQUIRED python)
+  endif()
+```
+  * Search for NUMPY_IMPORT_ARRAY_RETVAL **_/usr/include/python2.7/numpy/__multiarray_api.h_** in and add 0 at the end as shown below.
+![numpy_retval](https://user-images.githubusercontent.com/50623905/83116425-0ff97280-a0cc-11ea-9c0f-b8f3423e0551.PNG)
+
+  * If at any point you find errors where cv_bridge wasn't found in _/usr/include_ `sudo gedit /opt/ros/melodic/share/cv_bridge/cmake/cv_bridgeConfig.cmake` and change **/usr/include** to **/usr/local/include**
 
 
-
-
+___
+### References
+1. https://cyaninfinite.com/ros-cv-bridge-with-python-3/
+2. https://lamhung81-2.gitbook.io/github-basic-tutorial/jetson-nano-installation
+3. https://github.com/ros-perception/vision_opencv/issues/329#issuecomment-635192230
+4. https://answers.ros.org/question/288028/problem-with-catkin_make-cv_bridge/
 
 
