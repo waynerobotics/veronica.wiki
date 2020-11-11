@@ -1,0 +1,1 @@
+<img src="https://github.com/waynerobotics/veronica/blob/main/media/hector_slam.png" />
