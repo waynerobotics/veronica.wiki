@@ -7,7 +7,7 @@
     * ### Pothole Detection
     * ### Barrel Detection
 * ### Localization
-* ### [SLAM]((https://github.com/waynerobotics/vision/wiki/Software/SLAM)
+* ### [SLAM](https://github.com/waynerobotics/vision/wiki/Software/SLAM)
 * ### Path Planning
 * ### Recovery Behaviours
 ## Mechanical
