@@ -12,4 +12,5 @@
 * ### Recovery Behaviours
 ## Mechanical
 ## Electrical
+## [Troubleshoots, fixes and workarounds](https://github.com/waynerobotics/veronica/wiki/Troubleshoots-Fixes-Workarounds.)
 ## Testing
