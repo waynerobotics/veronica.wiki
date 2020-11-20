@@ -1,10 +1,10 @@
 
  <div class="row">
   <div class="column">
-    <img src="https://i.imgur.com/cmys5bc.jpeg" width="30%"/>
+    <img src="https://i.imgur.com/cmys5bc.jpeg" width="50%"/>
   </div>
   <div class="column">
-    <img src="https://i.imgur.com/YXmrmiM.png" width="30%"/>
+    <img src="https://i.imgur.com/YXmrmiM.png" width="50%"/>
   </div>
 </div> 
 
