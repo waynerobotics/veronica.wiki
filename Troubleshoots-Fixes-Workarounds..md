@@ -16,5 +16,9 @@ Use this page to document any issue that you came across and a fix or workaround
     * Solved using an answer from [stackoverflow](
 https://stackoverflow.com/questions/59797272/receiving-fatal-could-not-read-username-for-https-github-com-terminal-prom).
 
-3. 
+3. **Arduino ROS_lib library not allowing ROS Serial to compile due to <cstring> error in msg.h file**
+
+   * Clone msg.h file form the official rosserial library from the package manager since it has no instance of <cstring> library. 
+   * Placed original msg.h file in documents in case it needs to be reverted back to the original. 
+
 
